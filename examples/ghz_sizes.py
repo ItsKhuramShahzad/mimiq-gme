@@ -4,13 +4,14 @@
 # Run:  python examples/ghz_sizes.py
 # The cloud part needs today's login token in ~/.mimiq/qperfect_token.json (else it is skipped).
 
+import os
 import sys
 import time
 from itertools import product
 
 import numpy as np
 
-sys.path.insert(0, "/home/anjum/PhDWork/hubbard_gme/src")
+sys.path.insert(0, os.environ.get("HUBBARD_GME_SRC", os.path.expanduser("~/PhDWork/hubbard_gme/src")))
 
 import exaqt
 import mimiqcircuits as mc
@@ -20,7 +21,7 @@ from ghz_entanglement import ghz_circuit, pauli_matrix
 
 SIZES = [6, 8, 10]
 MAX_QUBITS_FROM_MEASUREMENTS = 8          # 4^10 ~ 10^6 Pauli strings is too heavy for the laptop
-TOKEN = "/home/anjum/.mimiq/qperfect_token.json"
+TOKEN = os.path.expanduser("~/.mimiq/qperfect_token.json")
 
 
 def cut_measures_on_cloud(n_qubits, connection):
